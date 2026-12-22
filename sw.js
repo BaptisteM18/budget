@@ -1,6 +1,6 @@
 // Garde une copie de l'appli pour qu'elle s'ouvre même hors connexion.
 // Les données ne passent jamais par ici : elles restent dans le stockage de l'appareil.
-const CACHE = 'mes-depenses-v7';
+const CACHE = 'mes-depenses-v8';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
