@@ -183,10 +183,13 @@ button.row:hover{background:var(--fill)}
 .num{width:110px;text-align:end;border:0;background:var(--fill);border-radius:9px;padding:8px 10px;font-size:16px;min-height:40px;font-variant-numeric:tabular-nums}
 .hint{color:var(--sub);font-size:13px;margin:8px 16px 18px}
 select{border:0;background:none;color:var(--sub);font-size:16px;min-height:40px;text-align:end;cursor:pointer}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bar);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-top:.5px solid var(--sep);display:flex;justify-content:center;padding:4px 8px calc(4px + env(safe-area-inset-bottom))}
-.tabs a{flex:1;max-width:160px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;color:var(--sub);text-decoration:none;font-size:13px;font-weight:500;min-height:48px}
-.tabs a[aria-current=page]{color:var(--blue)}
-.tabs svg{width:26px;height:26px}
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:max(12px,calc(env(safe-area-inset-bottom) - 14px));width:calc(100% - 32px);max-width:480px;z-index:20;display:flex;padding:4px;border-radius:999px;background:light-dark(rgba(255,255,255,.72),rgba(28,28,30,.72));backdrop-filter:blur(24px) saturate(190%);-webkit-backdrop-filter:blur(24px) saturate(190%);border:.5px solid light-dark(rgba(0,0,0,.08),rgba(255,255,255,.14));box-shadow:0 8px 30px rgba(0,0,0,.18),inset 0 .5px 0 light-dark(rgba(255,255,255,.9),rgba(255,255,255,.12));touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.tabs .ind{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:light-dark(rgba(0,0,0,.07),rgba(255,255,255,.13));transition:transform .38s cubic-bezier(.3,1.35,.5,1),width .38s cubic-bezier(.3,1.35,.5,1),background-color .2s,box-shadow .2s;pointer-events:none}
+.tabs.drag .ind{transition:width .2s,background-color .2s,box-shadow .2s;background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.2));box-shadow:0 2px 14px rgba(0,0,0,.18),inset 0 0 0 .5px light-dark(rgba(0,0,0,.06),rgba(255,255,255,.25));scale:1.12}
+.tabs.noanim .ind{transition:none}
+.tabs a{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 0 5px;color:var(--ink);text-decoration:none;font-size:10.5px;font-weight:600;min-height:54px;border-radius:999px;-webkit-tap-highlight-color:transparent;-webkit-user-drag:none;transition:color .2s}
+.tabs a[aria-current=page],.tabs a.hov{color:var(--blue)}
+.tabs svg{width:25px;height:25px}
 .sw{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;justify-content:center}
 .sw[hidden]{display:none}
 .sheet{background:var(--bg);width:100%;max-width:560px;max-height:94%;overflow:auto;border-radius:14px 14px 0 0;padding:0 16px calc(24px + env(safe-area-inset-bottom));animation:up .28s cubic-bezier(.2,.8,.2,1)}
@@ -267,7 +270,6 @@ select{border:0;background:none;color:var(--sub);font-size:16px;min-height:40px;
 #sec[hidden],#sec-h[hidden]{display:none}
 .row[hidden]{display:none}
 @media(pointer:coarse){
- .tabs{padding-bottom:max(env(safe-area-inset-bottom),24px)}
  main{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
  .toast{bottom:calc(100px + env(safe-area-inset-bottom))}
  .sheet{padding-bottom:max(calc(24px + env(safe-area-inset-bottom)),40px)}
@@ -355,12 +357,12 @@ select{border:0;background:none;color:var(--sub);font-size:16px;min-height:40px;
 </section>
 </main>
 
-<nav class="tabs" aria-label="Sections">
-  <a href="#resume" data-t="resume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9l7.5 4.5"/><circle cx="12" cy="12" r="9"/></svg>Résumé</a>
-  <a href="#transactions" data-t="transactions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>Opérations</a>
-  <a href="#analyse" data-t="analyse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 15l4-4 3 3 6-7"/></svg>Analyse</a>
-  <a href="#budgets" data-t="budgets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Budgets</a>
-  <a href="#reglages" data-t="reglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Réglages</a>
+<nav class="tabs" aria-label="Sections"><span class="ind" aria-hidden="true"></span>
+  <a href="#resume" data-t="resume" draggable="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9l7.5 4.5"/><circle cx="12" cy="12" r="9"/></svg>Résumé</a>
+  <a href="#transactions" data-t="transactions" draggable="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>Opérations</a>
+  <a href="#analyse" data-t="analyse" draggable="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 15l4-4 3 3 6-7"/></svg>Analyse</a>
+  <a href="#budgets" data-t="budgets" draggable="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Budgets</a>
+  <a href="#reglages" data-t="reglages" draggable="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Réglages</a>
 </nav>
 
 <div class="sw" id="sheetwrap" hidden>
@@ -706,6 +708,7 @@ function render(){
  $('mlabel').textContent=mLabel(S.month);
  $('next').disabled=false;
  for(const a of document.querySelectorAll('.tabs a'))a.toggleAttribute('aria-current',a.dataset.t===S.tab),a.dataset.t===S.tab&&a.setAttribute('aria-current','page');
+ placeInd();
  for(const v of ['resume','transactions','analyse','budgets','reglages'])$('v-'+v).hidden=v!==S.tab;
  symC='';$('f-curs').textContent=curSym();
  document.documentElement.classList.toggle('hide',S.hide);
@@ -1080,6 +1083,24 @@ let dOk=null;
 function ask(title,text,ok,cb){$('dlg').style.zIndex='';$('dlg-t').innerHTML=`<b>${esc(title)}</b>${esc(text)}`;$('dlg-ok').textContent=ok;dOk=cb;$('dlg').hidden=false;$('dlg-no').focus()}
 
 /* ---------- actions ---------- */
+/* Barre d'onglets flottante : pastille qui suit le doigt */
+const TB={skip:false,on:false};
+function placeInd(x){const n=document.querySelector('.tabs'),i=n&&n.querySelector('.ind');if(!i)return;const a=n.querySelector('a[aria-current=page]')||n.querySelector('a');
+ if(!i.style.width)n.classList.add('noanim');
+ const w=a.offsetWidth;i.style.width=w+'px';i.style.transform='translateX('+(x!=null?x-w/2:a.offsetLeft)+'px)';
+ if(n.classList.contains('noanim'))requestAnimationFrame(()=>requestAnimationFrame(()=>n.classList.remove('noanim')))}
+(function(){const n=document.querySelector('.tabs');if(!n)return;
+ const tabAt=x=>{let best=null,d=1e9;for(const a of n.querySelectorAll('a')){const r=a.getBoundingClientRect(),c=r.left+r.width/2,dd=Math.abs(x-c);if(dd<d){d=dd;best=a}}return best};
+ const loc=e=>{const r=n.getBoundingClientRect(),a=n.querySelector('a'),w=a.offsetWidth,pad=a.offsetLeft;return Math.min(Math.max(e.clientX-r.left,pad+w/2),r.width-pad-w/2)};
+ const hov=a=>{for(const b of n.querySelectorAll('a'))b.classList.toggle('hov',b===a)};
+ n.addEventListener('pointerdown',e=>{if(e.button)return;TB.on=true;TB.x0=e.clientX;TB.moved=false;n.setPointerCapture(e.pointerId);n.classList.add('drag');hov(tabAt(e.clientX));placeInd(loc(e))});
+ n.addEventListener('pointermove',e=>{if(!TB.on)return;if(Math.abs(e.clientX-TB.x0)>4)TB.moved=true;hov(tabAt(e.clientX));placeInd(loc(e))});
+ const end=e=>{if(!TB.on)return;TB.on=false;n.classList.remove('drag');const a=e.type==='pointerup'?tabAt(e.clientX):null;hov(null);
+  TB.skip=true;setTimeout(()=>TB.skip=false,350);
+  if(a&&a.dataset.t!==S.tab)go(a.dataset.t);else placeInd()};
+ n.addEventListener('dragstart',e=>e.preventDefault());
+ n.addEventListener('pointerup',end);n.addEventListener('pointercancel',end);
+ addEventListener('resize',()=>placeInd())})();
 (function(){const t=document.querySelector('.top');const f=()=>t.classList.toggle('sc',scrollY>4);addEventListener('scroll',f,{passive:true});f()})();
 function go(t){S.tab=t;if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);render();scrollTo(0,0)}
 function fromHash(){const h=location.hash.slice(1);if(['resume','transactions','analyse','budgets','reglages'].includes(h)&&h!==S.tab){S.tab=h;render()}}
@@ -1139,7 +1160,7 @@ document.addEventListener('click',async ev=>{
  const gd=ev.target.closest('[data-gdel]');if(gd){const g=goalList().find(x=>x.id===gd.dataset.gdel);if(g)ask('Supprimer cet objectif ?',`« ${g.name||'Objectif'} » sera supprimé. Vos transactions ne changent pas.`,'Supprimer',()=>{goalSig=null;return saveGoals(goalList().filter(x=>x.id!==g.id),'Objectif supprimé')});return}
  const el=ev.target.closest('[data-id],[data-cat],[data-chip],[data-act],[data-month],[data-det],.tabs a');
  if(!el)return;
- if(el.matches('.tabs a')){ev.preventDefault();go(el.dataset.t);return}
+ if(el.matches('.tabs a')){ev.preventDefault();if(!TB.skip)go(el.dataset.t);return}
  if(el.dataset.id!=null){const e=S.items.find(x=>x.id===el.dataset.id);if(e)openSheet(e);return}
  if(el.dataset.cat!=null){S.cat=el.dataset.cat;S.q='';$('q').value='';go('transactions');return}
  if(el.dataset.chip!=null){S.cat=el.dataset.chip;rTx();return}
