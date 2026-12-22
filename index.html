@@ -270,8 +270,9 @@ select{border:0;background:none;color:var(--sub);font-size:16px;min-height:40px;
 #sec[hidden],#sec-h[hidden]{display:none}
 .row[hidden]{display:none}
 @media(pointer:coarse){
- main{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
- .toast{bottom:calc(100px + env(safe-area-inset-bottom))}
+ .tabs{bottom:max(30px,calc(env(safe-area-inset-bottom) + 4px))}
+ main{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
+ .toast{bottom:calc(110px + env(safe-area-inset-bottom))}
  .sheet{padding-bottom:max(calc(24px + env(safe-area-inset-bottom)),40px)}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
