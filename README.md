@@ -14,7 +14,7 @@ Cette version fonctionne seule, sans compte Claude : il suffit d'un navigateur.
 
 1. Sur GitHub, ouvrez ce dépôt puis **Settings → Pages**.
 2. Dans **Build and deployment**, choisissez **Source : Deploy from a branch**, **Branch : main** et le dossier **/ (root)**, puis **Save**.
-3. Après une minute, l'appli est disponible à l'adresse `https://<votre-pseudo>.github.io/mes-depenses/`.
+3. Après une minute, l'appli est disponible à l'adresse `https://<votre-pseudo>.github.io/budget/` (le nom du dépôt).
 
 ## L'installer sur l'iPhone
 
