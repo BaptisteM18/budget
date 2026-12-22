@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mes dépenses</title>
-<meta name="claude:search" content="Application de suivi des dépenses mensuelles au style iOS : on ajoute ses dépenses et revenus, on fixe des budgets par catégorie et on suit le mois sur un tableau de bord. Anneau de budget, répartition par catégorie en anneau, dépenses par semaine et jour par jour, plusieurs objectifs d’épargne en parallèle avec date estimée, bouton pour masquer les montants, sauvegarde complète et restauration, onglet Analyse sur une période choisie avec revenus, épargne et dépenses par mois, courbe du taux d’épargne, détail mois par mois de chaque indicateur et historique des salaires, projection de fin de mois et conseils. Gestionnaire de budget personnel, carnet de comptes, suivi de budget façon app iPhone.">
+<meta name="claude:search" content="Application de suivi des dépenses mensuelles au style iOS : on ajoute ses dépenses et revenus, on fixe des budgets par catégorie et on suit le mois sur un tableau de bord. Anneau de budget, répartition par catégorie en anneau, dépenses par semaine et jour par jour, plusieurs objectifs d’épargne en parallèle avec date estimée, bouton pour masquer les montants, sauvegarde complète et restauration, code de verrouillage avec chiffrement et Face ID, onglet Analyse sur une période choisie avec revenus, épargne et dépenses par mois, courbe du taux d’épargne, détail mois par mois de chaque indicateur et historique des salaires, projection de fin de mois et conseils. Gestionnaire de budget personnel, carnet de comptes, suivi de budget façon app iPhone.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -242,6 +242,29 @@ select{border:0;background:none;color:var(--sub);font-size:16px;min-height:40px;
 #rate-chart{height:210px}
 #rate-chart svg{display:block;overflow:visible}
 .pts{font-size:13px;font-weight:600;margin-top:2px}
+.lk{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
+.lk[hidden]{display:none}
+.lkin{width:100%;max-width:340px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.lkin .logo{width:64px;height:64px;border-radius:15px;background:linear-gradient(#2b96ff,#0a5fd6);display:grid;place-items:center;color:#fff;margin-bottom:14px}
+.lkin .logo svg{width:34px;height:34px}
+.lkin h2{font-size:22px;margin:0 0 4px}
+.lkin p{color:var(--sub);font-size:15px;margin:0 0 20px;min-height:21px}
+.dots{display:flex;gap:16px;margin-bottom:30px;height:16px}
+.dots i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink)}
+.dots i.on{background:var(--ink)}
+.dots.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.pad{display:grid;grid-template-columns:repeat(3,78px);gap:16px 24px;justify-content:center}
+.pad button{width:78px;height:78px;border-radius:50%;background:var(--fill);font-size:32px;font-weight:400;display:grid;place-items:center}
+.pad button:active{background:var(--sep)}
+.pad button.nb{background:none;font-size:17px;color:var(--blue)}
+.pad button:disabled{opacity:.35}
+.pad svg{width:28px;height:28px}
+.lkf{display:flex;gap:24px;justify-content:center;margin-top:26px;min-height:44px}
+.lkf button{color:var(--blue);font-size:16px;min-height:44px;padding:0 6px}
+.lkf button[hidden]{display:none}
+#sec[hidden],#sec-h[hidden]{display:none}
+.row[hidden]{display:none}
 @media(pointer:coarse){
  .tabs{padding-bottom:max(env(safe-area-inset-bottom),24px)}
  main{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
@@ -298,7 +321,15 @@ select{border:0;background:none;color:var(--sub);font-size:16px;min-height:40px;
 
 <section id="v-reglages" class="view" hidden>
   <h1>Réglages</h1>
-  <p class="lead">Devise, export et gestion de vos données.</p>
+  <p class="lead">Devise, sécurité, export et gestion de vos données.</p>
+  <div id="sec" hidden><div class="list">
+    <label class="row"><span class="ico" style="background:#ff3b30" id="i-lk"></span><span class="tx"><b>Code de verrouillage</b><span>Demandé à l’ouverture, données chiffrées</span></span><input type="checkbox" class="tg" id="lk-on"></label>
+    <label class="row" id="r-bio" hidden><span class="ico" style="background:#34c759" id="i-bio"></span><span class="tx"><b>Face ID ou Touch ID</b><span>Déverrouiller sans taper le code</span></span><input type="checkbox" class="tg" id="lk-bio"></label>
+    <div class="row" id="r-after" hidden><span class="ico" style="background:#5856d6" id="i-after"></span><span class="tx"><b>Verrouiller</b></span><select id="lk-after" aria-label="Délai de verrouillage"><option value="0">Immédiatement</option><option value="60">Après 1 minute</option><option value="300">Après 5 minutes</option><option value="900">Après 15 minutes</option></select></div>
+    <button class="row" id="lk-chg" hidden><span class="ico" style="background:#ff9500" id="i-chg"></span><span class="tx"><b>Modifier le code</b></span><span class="chev">›</span></button>
+    <button class="row" id="lk-now" hidden><span class="ico" style="background:#8e8e93" id="i-now"></span><span class="tx"><b>Verrouiller maintenant</b></span><span class="chev">›</span></button>
+  </div>
+  <p class="hint" id="sec-h">Sans code, vos données sont lisibles par quiconque utilise ce téléphone déverrouillé.</p></div>
   <div class="list">
     <div class="row"><span class="ico" style="background:#34c759" id="i-cur"></span><span class="tx"><b>Devise</b></span>
       <select id="cur" aria-label="Devise"><option value="EUR">Euro (€)</option><option value="USD">Dollar US ($)</option><option value="CAD">Dollar canadien ($)</option><option value="CHF">Franc suisse (CHF)</option><option value="GBP">Livre sterling (£)</option><option value="XOF">Franc CFA (XOF)</option><option value="MAD">Dirham (MAD)</option></select></div>
@@ -350,12 +381,19 @@ select{border:0;background:none;color:var(--sub);font-size:16px;min-height:40px;
 </div>
 
 <div class="sw" id="detw" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="det-t"><div class="shh"><span style="width:60px"></span><b id="det-t">Détail</b><button type="button" id="det-x" class="sv">OK</button></div><p class="hs" id="det-s" style="text-align:center"></p><div id="det-c"></div></div></div>
+<div class="lk" id="lock" hidden role="dialog" aria-modal="true" aria-labelledby="lk-t"><div class="lkin">
+  <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+  <h2 id="lk-t">Saisissez votre code</h2><p id="lk-s" aria-live="polite"></p>
+  <div class="dots" id="lk-d" aria-hidden="true"></div>
+  <div class="pad" id="lk-p"></div>
+  <div class="lkf"><button type="button" id="lk-alt"></button><button type="button" id="lk-x">Annuler</button></div>
+</div></div>
 <div class="sw" id="dlg" hidden><div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dlg-t"><p id="dlg-t"></p><div><button id="dlg-no">Annuler</button><button id="dlg-ok" class="r">Effacer</button></div></div></div>
 <div class="toast" id="toast" hidden role="status"><span id="toast-t"></span><button id="toast-b">Annuler</button></div>
 
 <script>
 {
-const P={eye:'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',eyeoff:'M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2',stack:'M12 3l9 5-9 5-9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5',home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',cart:'M3 4h2l2.4 11h11L21 7H6.2M9 20.5h.01M18 20.5h.01',fork:'M6 3v7a2 2 0 0 0 2 2v9M4 3v5M8 3v5M17 3c-2.5 2-2.5 7 0 9v9',car:'M4 16h16v-4l-2.2-5H6.2L4 12zM6 16v3M18 16v3M7.5 12.5h.01M16.5 12.5h.01',star:'M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6l-5.4 2.9 1.2-6-4.5-4.2 6.1-.7z',bag:'M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2',heart:'M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z',repeat:'M4 11a7 7 0 0 1 12.3-4.6L19 9M19 4v5h-5M20 13a7 7 0 0 1-12.3 4.6L5 15M5 20v-5h5',bolt:'M13 2L4 14h7l-1 8 9-12h-7z',plane:'M21 3L3 10.5l7 2.5 2.5 7z',book:'M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19',dots:'M6 12h.01M12 12h.01M18 12h.01',case:'M3 8h18v12H3zM8 8V5h8v3M3 13h18',laptop:'M5 5h14v10H5zM2 19h20',gift:'M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C10 5 6 5 6 7.5S12 9 12 9s6 1 6-1.5S14 5 12 9',cal:'M4 6h16v15H4zM4 10h16M8 3v4M16 3v4',pen:'M4 20h4L19 9l-4-4L4 16zM14 6l4 4',coin:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15 9.5a3.5 3.5 0 1 0 0 5M8 11h5M8 13.5h5',up:'M12 19V5M6 11l6-6 6 6',down:'M12 5v14M6 13l6 6 6-6',alert:'M12 4l9 16H3zM12 10v4M12 17h.01',trend:'M3 17l6-6 4 4 8-8M15 7h6v6',pig:'M5 11a7 6 0 0 1 12.5-3.5L21 7l-1 4a6 6 0 0 1-3 4.5V19h-3v-2h-4v2H7v-3.2A6 6 0 0 1 5 11zM15 10h.01',share:'M12 3v12M7 8l5-5 5 5M5 14v6h14v-6',copy:'M9 9h11v11H9zM5 15H4V4h11v1',trash:'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',spark:'M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6'};
+const P={back:'M21 5H8l-6 7 6 7h13zM11 9l6 6M17 9l-6 6',face:'M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M9 9v1M15 9v1M12 9v4h-1M9 16c1.7 1.3 4.3 1.3 6 0',lock:'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4',eye:'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',eyeoff:'M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2',stack:'M12 3l9 5-9 5-9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5',home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',cart:'M3 4h2l2.4 11h11L21 7H6.2M9 20.5h.01M18 20.5h.01',fork:'M6 3v7a2 2 0 0 0 2 2v9M4 3v5M8 3v5M17 3c-2.5 2-2.5 7 0 9v9',car:'M4 16h16v-4l-2.2-5H6.2L4 12zM6 16v3M18 16v3M7.5 12.5h.01M16.5 12.5h.01',star:'M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6l-5.4 2.9 1.2-6-4.5-4.2 6.1-.7z',bag:'M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2',heart:'M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z',repeat:'M4 11a7 7 0 0 1 12.3-4.6L19 9M19 4v5h-5M20 13a7 7 0 0 1-12.3 4.6L5 15M5 20v-5h5',bolt:'M13 2L4 14h7l-1 8 9-12h-7z',plane:'M21 3L3 10.5l7 2.5 2.5 7z',book:'M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19',dots:'M6 12h.01M12 12h.01M18 12h.01',case:'M3 8h18v12H3zM8 8V5h8v3M3 13h18',laptop:'M5 5h14v10H5zM2 19h20',gift:'M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C10 5 6 5 6 7.5S12 9 12 9s6 1 6-1.5S14 5 12 9',cal:'M4 6h16v15H4zM4 10h16M8 3v4M16 3v4',pen:'M4 20h4L19 9l-4-4L4 16zM14 6l4 4',coin:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15 9.5a3.5 3.5 0 1 0 0 5M8 11h5M8 13.5h5',up:'M12 19V5M6 11l6-6 6 6',down:'M12 5v14M6 13l6 6 6-6',alert:'M12 4l9 16H3zM12 10v4M12 17h.01',trend:'M3 17l6-6 4 4 8-8M15 7h6v6',pig:'M5 11a7 6 0 0 1 12.5-3.5L21 7l-1 4a6 6 0 0 1-3 4.5V19h-3v-2h-4v2H7v-3.2A6 6 0 0 1 5 11zM15 10h.01',share:'M12 3v12M7 8l5-5 5 5M5 14v6h14v-6',copy:'M9 9h11v11H9zM5 15H4V4h11v1',trash:'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',spark:'M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6'};
 const ic=(n,w=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n]}"/></svg>`;
 const CATS=[
  {id:'logement',n:'Logement',c:'#5856d6',i:'home'},{id:'courses',n:'Courses',c:'#34c759',i:'cart'},
@@ -400,7 +438,178 @@ const S={hide:HID,tab:'resume',month:ymOf(new Date()),items:[],settings:{...DEF,
 let db=null,col=null,prof=null;
 const LK='mes-depenses.v1';
 const loadLocal=()=>{try{const d=JSON.parse(localStorage.getItem(LK)||'{}');S.items=Array.isArray(d.items)?d.items:[];S.settings={...DEF,...(d.settings||{})}}catch(e){}};
-const saveLocal=()=>{try{localStorage.setItem(LK,JSON.stringify({items:S.items,settings:S.settings}))}catch(e){}};
+let saveQ=Promise.resolve();
+const saveLocal=()=>{
+ if(LOCK.on){if(!LOCK.key)return;saveQ=saveQ.then(writeEnc).catch(()=>toast('Enregistrement impossible sur cet appareil'));return}
+ try{localStorage.setItem(LK,JSON.stringify({items:S.items,settings:S.settings}))}catch(e){}
+};
+/* ---------- verrouillage et chiffrement ---------- */
+const LKL='mes-depenses.lock',LKF='mes-depenses.lockfail';
+const LOCK={on:false,rec:null,key:null,raw:null};
+try{const r=JSON.parse(localStorage.getItem(LKL)||'null');if(r&&r.wrapPin){LOCK.on=true;LOCK.rec=r}}catch(e){}
+const te=new TextEncoder(),td=new TextDecoder();
+const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+const b64=buf=>{const u=new Uint8Array(buf);let x='';for(let i=0;i<u.length;i+=0x8000)x+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(x)};
+const ub64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+const aesKey=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
+async function pinKey(pin,salt,iter){const k=await crypto.subtle.importKey('raw',te.encode(pin),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:iter,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function encB(key,bytes){const iv=rnd(12);return {iv:b64(iv),ct:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,bytes))}}
+async function decB(key,o){return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(o.iv)},key,ub64(o.ct)))}
+const prfKey=async out=>aesKey(new Uint8Array(await crypto.subtle.digest('SHA-256',out)));
+async function writeEnc(){
+ LOCK.rec.data=await encB(LOCK.key,te.encode(JSON.stringify({items:S.items,settings:S.settings})));
+ localStorage.setItem(LKL,JSON.stringify(LOCK.rec));localStorage.removeItem(LK);
+}
+async function rawFromPin(rec,pin){try{return await decB(await pinKey(pin,ub64(rec.salt),rec.iter),rec.wrapPin)}catch(e){return null}}
+async function openWith(raw){
+ const key=await aesKey(raw);
+ const d=LOCK.rec.data?JSON.parse(td.decode(await decB(key,LOCK.rec.data))):{};
+ LOCK.raw=raw;LOCK.key=key;
+ S.items=Array.isArray(d.items)?d.items:[];S.settings={...DEF,...(d.settings||{})};S.mode='local';goalSig=null;
+ try{localStorage.removeItem(LKF)}catch(e){}
+ closePad();render();
+}
+async function enableLock(pin){
+ const raw=rnd(32),salt=rnd(16),iter=600000;
+ LOCK.rec={v:1,len:pin.length,salt:b64(salt),iter,wrapPin:await encB(await pinKey(pin,salt,iter),raw),bio:null,after:60};
+ LOCK.raw=raw;LOCK.key=await aesKey(raw);LOCK.on=true;
+ await writeEnc();
+}
+async function changePin(pin){
+ const salt=rnd(16);
+ LOCK.rec={...LOCK.rec,len:pin.length,salt:b64(salt),wrapPin:await encB(await pinKey(pin,salt,LOCK.rec.iter),LOCK.raw)};
+ await writeEnc();
+}
+function disableLock(){
+ localStorage.setItem(LK,JSON.stringify({items:S.items,settings:S.settings}));localStorage.removeItem(LKL);
+ LOCK.on=false;LOCK.rec=null;LOCK.key=null;LOCK.raw=null;
+}
+function relock(){
+ if(!LOCK.on||!LOCK.key)return;
+ LOCK.key=null;LOCK.raw=null;S.items=[];S.settings={...DEF,budgets:{}};S.mode='locked';
+ $('sheetwrap').hidden=true;$('dlg').hidden=true;$('detw').hidden=true;
+ render();showUnlock();
+}
+let bioOK=false;
+(async()=>{try{bioOK=STANDALONE&&!!window.PublicKeyCredential&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()}catch(e){}if(!STANDALONE)return;render();if(bioOK&&PAD.on&&PAD.mode==='unlock'&&LOCK.rec?.bio&&!PAD.buf)showUnlock()})();
+async function bioGet(id,salt){
+ const a=await navigator.credentials.get({publicKey:{challenge:rnd(32),rpId:location.hostname,allowCredentials:[{type:'public-key',id}],userVerification:'required',timeout:60000,extensions:{prf:{eval:{first:salt}}}}});
+ return a?.getClientExtensionResults?.().prf?.results?.first||null;
+}
+async function enableBio(){
+ const salt=rnd(32);
+ const cred=await navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:'Mes dépenses',id:location.hostname},user:{id:rnd(16),name:'Mes dépenses',displayName:'Mes dépenses'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',residentKey:'preferred',userVerification:'required'},timeout:60000,extensions:{prf:{eval:{first:salt}}}}});
+ const ext=cred?.getClientExtensionResults?.()||{};
+ let out=ext.prf?.results?.first||null;
+ if(!out&&ext.prf?.enabled===false)throw new Error('noprf');
+ if(!out)out=await bioGet(cred.rawId,salt);
+ if(!out)throw new Error('noprf');
+ LOCK.rec.bio={id:b64(cred.rawId),salt:b64(salt),w:await encB(await prfKey(out),LOCK.raw)};
+ await writeEnc();
+}
+async function unlockBio(){
+ const b=LOCK.rec?.bio;if(!b)return;
+ try{const out=await bioGet(ub64(b.id),ub64(b.salt));if(!out)throw 0;await openWith(await decB(await prfKey(out),b.w))}
+ catch(e){$('lk-s').textContent='Face ID n’a pas abouti : saisissez votre code.'}
+}
+/* clavier du code */
+const PAD={on:false,len:6,buf:'',cb:null,busy:false};
+const padKeys=['1','2','3','4','5','6','7','8','9','alt','0','del'];
+function drawDots(){$('lk-d').innerHTML=Array.from({length:PAD.len},(_,i)=>`<i class="${i<PAD.buf.length?'on':''}"></i>`).join('')}
+function showPad(o){
+ Object.assign(PAD,{on:true,len:o.len||6,buf:'',cb:o.done,busy:false,leftKey:o.leftKey||null});
+ $('lk-t').textContent=o.title;$('lk-s').textContent=o.sub||'';
+ $('lk-p').innerHTML=padKeys.map(k=>k==='alt'?(o.leftKey?`<button type="button" class="nb" data-k="alt" aria-label="${esc(o.leftKey.label)}">${o.leftKey.html}</button>`:'<span></span>'):k==='del'?`<button type="button" class="nb" data-k="del" aria-label="Effacer">${ic('back')}</button>`:`<button type="button" data-k="${k}">${k}</button>`).join('');
+ $('lk-alt').textContent=o.alt?.label||'';$('lk-alt').hidden=!o.alt;PAD.alt=o.alt?.fn||null;
+ $('lk-x').hidden=!o.cancel;PAD.cancel=o.cancel||null;
+ drawDots();$('lock').hidden=false;
+ lockoutTick();
+}
+function closePad(){PAD.on=false;$('lock').hidden=true}
+function padErr(msg){$('lk-s').textContent=msg;const d=$('lk-d');d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');PAD.buf='';drawDots()}
+async function padPress(k){
+ if(!PAD.on||PAD.busy)return;
+ if(k==='del'){PAD.buf=PAD.buf.slice(0,-1);drawDots();return}
+ if(k==='alt'){PAD.leftKey?.fn();return}
+ if(PAD.locked||PAD.buf.length>=PAD.len)return;
+ PAD.buf+=k;drawDots();
+ if(PAD.buf.length===PAD.len){const c=PAD.buf;PAD.busy=true;setTimeout(async()=>{try{await PAD.cb(c)}finally{PAD.busy=false}},60)}
+}
+$('lk-p').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)padPress(b.dataset.k)});
+addEventListener('keydown',e=>{if(!PAD.on)return;if(/^[0-9]$/.test(e.key)){padPress(e.key);e.preventDefault()}else if(e.key==='Backspace'){padPress('del');e.preventDefault()}},true);
+$('lk-alt').onclick=()=>PAD.alt&&PAD.alt();
+$('lk-x').onclick=()=>{const c=PAD.cancel;closePad();typeof c==='function'&&c()};
+let lockTm=null;
+function lockoutTick(){
+ clearTimeout(lockTm);PAD.locked=false;
+ if(PAD.mode!=='unlock')return;
+ let f={};try{f=JSON.parse(localStorage.getItem(LKF)||'{}')}catch(e){}
+ const left=Math.ceil(((f.until||0)-Date.now())/1000);
+ for(const b of document.querySelectorAll('#lk-p [data-k]'))if(b.dataset.k!=='alt')b.disabled=left>0;
+ if(left>0){PAD.locked=true;$('lk-s').textContent=`Trop d’essais. Réessayez dans ${left>=60?Math.ceil(left/60)+' min':left+' s'}.`;lockTm=setTimeout(lockoutTick,1000)}
+ else if(f.until){$('lk-s').textContent='';f.until=0;try{localStorage.setItem(LKF,JSON.stringify(f))}catch(e){}}
+}
+function showUnlock(){
+ PAD.mode='unlock';
+ const bio=LOCK.rec?.bio&&bioOK;
+ showPad({title:'Saisissez votre code',sub:'',len:LOCK.rec.len,
+  leftKey:bio?{label:'Utiliser Face ID',html:ic('face'),fn:unlockBio}:null,
+  alt:{label:'Code oublié ?',fn:forgot},
+  done:async c=>{
+   const raw=await rawFromPin(LOCK.rec,c);
+   if(raw){await openWith(raw);return}
+   let f={};try{f=JSON.parse(localStorage.getItem(LKF)||'{}')}catch(e){}
+   f.n=(f.n||0)+1;if(f.n>=5)f.until=Date.now()+Math.min(30*2**(f.n-5),900)*1000;
+   try{localStorage.setItem(LKF,JSON.stringify(f))}catch(e){}
+   padErr(f.n>=5?'':'Code incorrect');lockoutTick();
+  }});
+}
+function forgot(){
+ ask('Code oublié ?','Vos données sont chiffrées avec ce code : sans lui, personne ne peut les récupérer. Vous pouvez tout effacer puis restaurer une sauvegarde.','Tout effacer',async()=>{
+  try{localStorage.removeItem(LKL);localStorage.removeItem(LKF);localStorage.removeItem(LK)}catch(e){}
+  LOCK.on=false;LOCK.rec=null;LOCK.key=null;LOCK.raw=null;S.items=[];S.settings={...DEF,budgets:{}};S.mode='local';goalSig=null;
+  closePad();render();go('reglages');toast('Données effacées : restaurez une sauvegarde si vous en avez une');
+ });
+ $('dlg').style.zIndex=95;
+}
+function newCode(title,done,cancel){
+ let len=6;
+ const ask1=()=>{PAD.mode='set';showPad({title,sub:len+' chiffres',len,cancel,alt:{label:len===6?'Utiliser 4 chiffres':'Utiliser 6 chiffres',fn:()=>{len=len===6?4:6;ask1()}},done:async c=>{
+  showPad({title:'Confirmez le code',sub:'Saisissez-le une seconde fois',len,cancel,done:async c2=>{if(c2!==c){ask1();padErr('Les codes ne correspondent pas, recommencez');return}$('lk-s').textContent='Chiffrement…';try{await done(c)}catch(e){toast('Impossible d’enregistrer le code');}closePad();render()}})}})};
+ ask1();
+}
+function verifyCode(title,done){
+ PAD.mode='verify';
+ showPad({title,sub:'',len:LOCK.rec.len,cancel:()=>render(),done:async c=>{const raw=await rawFromPin(LOCK.rec,c);if(!raw){padErr('Code incorrect');return}closePad();await done();render()}});
+}
+let hiddenAt=0;
+document.addEventListener('visibilitychange',()=>{
+ if(!LOCK.on||!LOCK.key)return;
+ if(document.hidden)hiddenAt=Date.now();
+ else if(hiddenAt){const el=(Date.now()-hiddenAt)/1000;hiddenAt=0;if(!S.picking&&el>=Math.max(+LOCK.rec.after||0,5))relock()}
+});
+function rSec(){
+ $('sec').hidden=!STANDALONE;if(!STANDALONE)return;
+ const on=LOCK.on;
+ $('lk-on').checked=on;
+ $('r-bio').hidden=!(on&&bioOK);$('lk-bio').checked=!!LOCK.rec?.bio;
+ $('r-after').hidden=!on;$('lk-chg').hidden=!on;$('lk-now').hidden=!on;
+ if(on)$('lk-after').value=String(LOCK.rec.after??60);
+ $('sec-h').textContent=on?'Vos données sont chiffrées sur ce téléphone avec votre code. Si vous l’oubliez, elles ne pourront pas être récupérées : gardez une sauvegarde récente. Les sauvegardes sont chiffrées avec le code en vigueur au moment où vous les faites.':'Sans code, vos données sont lisibles par quiconque utilise ce téléphone déverrouillé.';
+}
+$('lk-on').addEventListener('change',e=>{
+ if(e.target.checked){e.target.checked=false;newCode('Choisissez un code',async c=>{await enableLock(c);toast('Code activé : vos données sont chiffrées')},()=>render())}
+ else{e.target.checked=true;verifyCode('Code actuel',async()=>{disableLock();toast('Code désactivé')})}
+});
+$('lk-chg').onclick=()=>verifyCode('Code actuel',async()=>{newCode('Nouveau code',async c=>{await changePin(c);toast('Code modifié')},()=>render())});
+$('lk-now').onclick=()=>relock();
+$('lk-after').addEventListener('change',e=>{LOCK.rec.after=+e.target.value;saveLocal();toast('Délai enregistré')});
+$('lk-bio').addEventListener('change',async e=>{
+ if(e.target.checked){e.target.checked=false;try{await enableBio();toast('Face ID activé')}catch(err){toast(err?.message==='noprf'?'Face ID n’est pas disponible pour cette appli sur cet appareil':'Activation de Face ID annulée')}}
+ else{LOCK.rec.bio=null;saveLocal();toast('Face ID désactivé')}
+ render();
+});
+
 const clean=e=>({id:e.id,type:e.type,amount:Math.round(e.amount*100)/100,cat:e.cat,date:e.date,note:e.note||'',rec:!!e.rec,sk:e.sk||e.id,ts:e.ts||Date.now()});
 const store={
  async put(e){e=clean(e);
@@ -416,7 +625,7 @@ const store={
 };
 const fail=e=>{toast(e&&e.code==='quota_exceeded'?'Espace de stockage plein : supprimez d’anciennes transactions':'Enregistrement impossible pour le moment');console.error(e)};
 
-function localMode(){if(S.mode==='db')return;S.mode='local';loadLocal();render()}
+function localMode(){if(S.mode==='db')return;if(STANDALONE&&LOCK.on){S.mode='locked';render();showUnlock();return}S.mode='local';loadLocal();render()}
 async function connect(){
  const c=window.claude;
  if(!c||!c.use){localMode();return}
@@ -507,6 +716,7 @@ function render(){
  if(S.tab==='transactions')rTx();
  if(S.tab==='budgets')rBud();
  if(S.tab==='analyse')rAna();
+ rSec();
 }
 
 function emptyState(){
@@ -866,7 +1076,7 @@ const draft=()=>$('sheetwrap').hidden?null:{id:editing,type:$('f-inc').checked?'
 let tT=null,tUndo=null;
 function toast(t,undo){$('toast-t').textContent=t;$('toast-b').hidden=!undo;tUndo=undo;$('toast').hidden=false;clearTimeout(tT);tT=setTimeout(()=>{$('toast').hidden=true;tUndo=null},undo?6000:3000)}
 let dOk=null;
-function ask(title,text,ok,cb){$('dlg-t').innerHTML=`<b>${esc(title)}</b>${esc(text)}`;$('dlg-ok').textContent=ok;dOk=cb;$('dlg').hidden=false;$('dlg-no').focus()}
+function ask(title,text,ok,cb){$('dlg').style.zIndex='';$('dlg-t').innerHTML=`<b>${esc(title)}</b>${esc(text)}`;$('dlg-ok').textContent=ok;dOk=cb;$('dlg').hidden=false;$('dlg-no').focus()}
 
 /* ---------- actions ---------- */
 function go(t){S.tab=t;if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);render();scrollTo(0,0)}
@@ -1012,11 +1222,17 @@ $('exp').onclick=async()=>{
  const r=await saveFile('mes-depenses-'+today()+'.csv','\ufeff'+csv(),'text/csv');
  if(r===false)copyCsv();
 };
-function backupData(){const st={...S.settings};delete st.lastBackup;return JSON.stringify({app:'mes-depenses',v:1,exported:new Date().toISOString(),items:S.items.map(clean),settings:st},null,1)}
+async function backupData(){
+ const st={...S.settings};delete st.lastBackup;
+ const plain={app:'mes-depenses',v:1,exported:new Date().toISOString(),items:S.items.map(clean),settings:st};
+ if(!(LOCK.on&&LOCK.key))return JSON.stringify(plain,null,1);
+ const r=LOCK.rec;
+ return JSON.stringify({app:'mes-depenses',v:2,enc:1,exported:plain.exported,len:r.len,salt:r.salt,iter:r.iter,wrapPin:r.wrapPin,data:await encB(LOCK.key,te.encode(JSON.stringify(plain)))});
+}
 async function backup(){
  if(S.mode==='loading'||S.mode==='cache'){toast('Chargement en cours, réessayez dans un instant');return}
- const txt=backupData();
- const r=await saveFile('mes-depenses-sauvegarde-'+today()+'.json',txt,'application/json');
+ const txt=await backupData();S.picking=1;setTimeout(()=>S.picking=0,60000);
+ const r=await saveFile('mes-depenses-sauvegarde-'+today()+'.json',txt,'application/json');S.picking=0;
  if(r===null)return;
  if(r===false){try{await navigator.clipboard.writeText(txt);toast('Sauvegarde copiée : collez-la dans une note')}catch(e){toast('Sauvegarde impossible sur cet appareil')}return}
  S.dismissBk=1;
@@ -1024,7 +1240,7 @@ async function backup(){
  toast('Sauvegarde enregistrée');
 }
 $('bk').onclick=backup;
-$('rs').onclick=()=>{if(S.mode==='loading'||S.mode==='cache'){toast('Chargement en cours, réessayez dans un instant');return}$('rs-f').value='';$('rs-f').click()};
+$('rs').onclick=()=>{if(S.mode==='loading'||S.mode==='cache'){toast('Chargement en cours, réessayez dans un instant');return}$('rs-f').value='';S.picking=1;$('rs-f').click()};
 const num=v=>{const n=+v;return isFinite(n)&&n>0?Math.round(n*100)/100:0};
 function cleanSettings(x){
  x=x&&typeof x==='object'?x:{};
@@ -1035,8 +1251,22 @@ function cleanSettings(x){
  return {currency:cur,total:num(x.total),budgets,goal:null,goals,lastBackup:S.settings.lastBackup||''};
 }
 $('rs-f').addEventListener('change',async e=>{
+ S.picking=0;
  const f=e.target.files?.[0];if(!f)return;
  let d=null;try{d=JSON.parse(await f.text())}catch(err){}
+ if(d&&d.app==='mes-depenses'&&d.enc===1&&d.wrapPin&&d.data){
+  const fileRec=d;PAD.mode='file';
+  showPad({title:'Code de la sauvegarde',sub:'Le code utilisé au moment de la sauvegarde',len:+fileRec.len===4?4:6,cancel:true,done:async c=>{
+   const raw=await rawFromPin(fileRec,c);if(!raw){padErr('Code incorrect');return}
+   let plain=null;try{plain=JSON.parse(td.decode(await decB(await aesKey(raw),fileRec.data)))}catch(err){}
+   closePad();if(!plain){toast('Sauvegarde illisible');return}
+   restoreData(plain);
+  }});
+  return;
+ }
+ restoreData(d);
+});
+function restoreData(d){
  if(!d||d.app!=='mes-depenses'||!Array.isArray(d.items)){toast('Ce fichier n’est pas une sauvegarde de Mes dépenses');return}
  const items=d.items.map(x=>{
   if(!x||typeof x!=='object')return null;
@@ -1053,7 +1283,7 @@ $('rs-f').addEventListener('change',async e=>{
    goalSig=null;toast('Sauvegarde restaurée : '+items.length+' transaction(s)');go('resume');
   }catch(err){fail(err)}
  });
-});
+}
 async function copyCsv(){try{await navigator.clipboard.writeText(csv());toast('CSV copié dans le presse-papiers')}catch(e){toast('Copie refusée par le navigateur')}}
 $('copy').onclick=()=>S.items.length?copyCsv():toast('Aucune transaction à copier');
 $('sample').onclick=sample;
@@ -1062,7 +1292,7 @@ $('wipe').onclick=()=>ask('Tout effacer ?',`${S.items.length} transaction(s) et 
 });
 
 /* icônes statiques */
-for(const [id,n] of [['i-cur','coin'],['i-exp','share'],['i-copy','copy'],['i-sample','spark'],['i-bk','down'],['i-rs','up'],['i-wipe','trash'],['i-date','cal'],['i-note','pen'],['i-rec','repeat']])$(id).innerHTML=ic(n);
+for(const [id,n] of [['i-cur','coin'],['i-exp','share'],['i-copy','copy'],['i-sample','spark'],['i-bk','down'],['i-lk','lock'],['i-bio','face'],['i-after','cal'],['i-chg','pen'],['i-now','lock'],['i-rs','up'],['i-wipe','trash'],['i-date','cal'],['i-note','pen'],['i-rec','repeat']])$(id).innerHTML=ic(n);
 
 /* export markdown */
 addEventListener('claude:export',e=>e.detail.setRows('#txlist',[...S.items].sort((a,b)=>b.date.localeCompare(a.date)).map(x=>({Date:x.date,Type:x.type==='inc'?'Revenu':'Dépense',Catégorie:cat(x.cat).n,Montant:fmt(+x.amount),Note:x.note||'',Récurrent:x.rec?'oui':'non'}))));

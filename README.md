@@ -10,6 +10,12 @@ Cette version fonctionne seule, sans compte Claude : il suffit d'un navigateur.
 - Elles ne se synchronisent pas entre appareils. Pour passer d'un appareil à un autre : **Réglages → Sauvegarde complète**, puis **Réglages → Restaurer une sauvegarde** sur l'autre appareil.
 - Faites une sauvegarde régulièrement (l'appli vous le rappelle après 30 jours) et rangez le fichier dans un endroit à vous, par exemple iCloud Drive.
 
+## Code de verrouillage
+
+Dans **Réglages → Code de verrouillage**, choisissez un code de 4 ou 6 chiffres. Les données sont alors chiffrées sur l'appareil (AES-256, clé dérivée du code) et l'appli demande le code à l'ouverture. Face ID ou Touch ID peut le remplacer si l'appareil le permet.
+
+Si le code est oublié, les données ne peuvent pas être récupérées : gardez une sauvegarde récente. Les sauvegardes faites avec le code actif sont chiffrées avec ce code.
+
 ## Mettre l'appli en ligne (GitHub Pages)
 
 1. Sur GitHub, ouvrez ce dépôt puis **Settings → Pages**.
