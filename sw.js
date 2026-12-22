@@ -1,6 +1,6 @@
 // Garde une copie de l'appli pour qu'elle s'ouvre même hors connexion.
 // Les données ne passent jamais par ici : elles restent dans le stockage de l'appareil.
-const CACHE = 'mes-depenses-v5';
+const CACHE = 'mes-depenses-v6';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -16,9 +16,11 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
+  const same = new URL(req.url).origin === location.origin;
+  // Pour nos propres fichiers, on redemande toujours au serveur (pas de vieille copie du navigateur).
   e.respondWith(
-    fetch(req).then(res => {
-      if (res.ok && new URL(req.url).origin === location.origin) {
+    fetch(same ? new Request(req, { cache: 'no-cache' }) : req).then(res => {
+      if (res.ok && same) {
         const copy = res.clone();
         caches.open(CACHE).then(c => c.put(req, copy));
       }

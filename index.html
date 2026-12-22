@@ -1337,7 +1337,10 @@ function start(d){
  connect();
 }
 hot?.ready?hot.ready(start):start(hot?.data??{});
-if(STANDALONE&&location.protocol==='https:'){if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{})}
+if(STANDALONE&&location.protocol==='https:'){if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{})})}).catch(()=>{});
+ /* Nouvelle version installée : on recharge dès que l'appli n'est pas en pleine saisie */
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had)return;const rl=()=>{if(document.getElementById('sheetwrap').hidden&&!document.querySelector('dialog[open]'))location.reload();else setTimeout(rl,2000)};rl()})}navigator.storage?.persist?.().catch(()=>{})}
 }
 </script>
 </body>
